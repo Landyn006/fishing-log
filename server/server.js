@@ -10,8 +10,11 @@ const PORT = process.env.PORT || 3000
 app.use(cors())
 app.use(express.json())
 
-// Create the SQLite database
-const db = new Database(path.join(__dirname, 'fishing-log.db'))
+// Use a separate database path when running automated tests.
+const dbPath = process.env.DB_PATH ||
+  path.join(__dirname, 'fishing-log.db')
+
+const db = new Database(dbPath)
 
 // Create the fishing trips table
 db.exec(`
@@ -118,7 +121,12 @@ app.post('/api/catches', (req, res) => {
   res.status(201).json(newCatch)
 })
 
-// Start the server using the port provided by the hosting platform
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Fishing Log API running on port ${PORT}`)
-})
+// Only start the server when running the application directly.
+if (require.main === module) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Fishing Log API running on port ${PORT}`)
+  })
+}
+
+// Export the app and database for automated testing.
+module.exports = { app, db }
