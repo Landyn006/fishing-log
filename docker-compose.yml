@@ -1,6 +1,9 @@
+
 services:
   fishing-log-api:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: fishing-log-api
     ports:
       - "3000:3000"
@@ -8,6 +11,16 @@ services:
       - fishing-data:/app/server
     restart: unless-stopped
 
+  fishing-log-frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: fishing-log-frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - fishing-log-api
+    restart: unless-stopped
+
 volumes:
   fishing-data:
-  
