@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-Fishing Log is a web application that helps anglers organize fishing trips and keep track of their catches. Users can record trip dates and locations, save fish species and measurements, and review their fishing history.
+Fishing Log is a web application designed to help anglers organize fishing trips, track catches, and review fishing history. Users can record trip dates and locations, save fish species and measurements, and keep their fishing information stored in a database.
+
+The goal of this project is to provide anglers with an easy way to track their fishing experiences and learn from previous trips.
 
 ## MVP Features
 
@@ -14,16 +16,25 @@ Fishing Log is a web application that helps anglers organize fishing trips and k
 - Run the backend using Docker.
 - Connect the React frontend to the backend API.
 
+## Additional Features
+
+The project includes plans and development work for additional functionality, including:
+
+- Fishing statistics dashboard.
+- Bait and lure effectiveness tracking.
+- Fishing history filters.
+- Weather and fishing conditions.
+- Editing and deleting trips and catches.
+
 ## Live Application
 
-**Frontend Website:**  
+**Frontend Website:**
+
 https://fishing-log-frontend-82968105186.us-east1.run.app
 
-**Backend API:**  
+**Backend API:**
+
 https://fishing-log-82968105186.us-east1.run.app
 
-The application is deployed using Google Cloud Run. The frontend successfully communicates with the backend API, and fishing trips can be submitted and saved through the live website.
+The application is deployed using Google Cloud Run. The frontend communicates with the backend API to submit and retrieve fishing information.
 
-## Technology Stack
-
-- Frontend
