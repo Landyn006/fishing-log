@@ -18,7 +18,7 @@ The goal of this project is to provide anglers with an easy way to track their f
 
 ## Additional Features
 
-The project includes plans and development work for additional functionality, including:
+Additional functionality developed or planned for the application includes:
 
 - Fishing statistics dashboard.
 - Bait and lure effectiveness tracking.
@@ -44,6 +44,7 @@ The application is deployed using Google Cloud Run. The frontend communicates wi
 - React
 - JavaScript
 - CSS
+- Vite
 
 **Backend**
 - Node.js
@@ -55,7 +56,8 @@ The application is deployed using Google Cloud Run. The frontend communicates wi
 - better-sqlite3
 
 **Development and Deployment**
-- Git and GitHub
+- Git
+- GitHub
 - Docker
 - Docker Compose
 - GitHub Actions
@@ -77,6 +79,8 @@ Fishing Log uses a frontend and backend architecture.
 
 ### Prerequisites
 
+Install the following tools before running the project:
+
 - Node.js
 - npm
 - Git
@@ -91,6 +95,8 @@ cd fishing-log
 
 ### Backend Setup
 
+Open a terminal in the main project folder and navigate to the server directory:
+
 ```bash
 cd server
 npm install
@@ -101,29 +107,53 @@ The backend runs on port 3000 by default.
 
 ### Frontend Setup
 
-Open another terminal in the frontend project directory.
+Open a second terminal in the main project folder and navigate to the client directory:
 
 ```bash
+cd client
 npm install
 npm run dev
 ```
 
-Use the local URL displayed by Vite to open the application.
+Use the local URL displayed by Vite to open the application in your browser.
 
 ## Docker Setup
 
-Docker is used to containerize the application and provide a consistent development environment.
+Docker is used to containerize the backend application and provide a consistent development environment.
 
-To build and run the backend container:
+Run the following commands from the main fishing-log project folder:
+
+### Build the Docker Image
 
 ```bash
-docker build -t fishing-log-api ./server
+docker build -t fishing-log-api .
+```
+
+### Run the Docker Container
+
+```bash
 docker run -p 3000:3000 fishing-log-api
 ```
 
-Docker Compose configuration is also included in the project.
+### Docker Compose
+
+The project also includes a `docker-compose.yml` file for managing the backend container.
+
+To build and start the container using Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+To stop the containers:
+
+```bash
+docker compose down
+```
 
 ## API Endpoints
+
+The backend provides API endpoints for managing fishing information.
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -133,15 +163,18 @@ Docker Compose configuration is also included in the project.
 
 ## Automated Testing and CI/CD
 
-GitHub Actions is used to support continuous integration and deployment.
+Automated testing and continuous integration are important parts of the software development process.
 
-The CI/CD workflow is intended to:
-- Run automated tests when code is pushed.
-- Run tests when pull requests are created.
-- Check code before merging changes.
-- Support deployment to Google Cloud.
+The project uses GitHub for source control and has included work on testing and deployment automation.
 
-Workflow configuration is maintained in:
+The intended CI/CD process includes:
+
+- Running automated tests when code is pushed.
+- Running tests when pull requests are created.
+- Checking code before merging changes.
+- Supporting deployment to Google Cloud.
+
+GitHub Actions workflow files, when configured, are maintained in:
 
 `.github/workflows/`
 
@@ -149,10 +182,14 @@ Workflow configuration is maintained in:
 
 Fishing Log is deployed using Google Cloud Run.
 
-**Frontend:**  
+The project uses separate services for the frontend and backend API.
+
+**Frontend:**
+
 https://fishing-log-frontend-82968105186.us-east1.run.app
 
-**Backend:**  
+**Backend:**
+
 https://fishing-log-82968105186.us-east1.run.app
 
 ## Git Workflow
@@ -160,10 +197,12 @@ https://fishing-log-82968105186.us-east1.run.app
 Git and GitHub were used to organize development and track project changes.
 
 Development practices included:
+
 - Creating separate feature branches.
 - Making descriptive commits.
 - Using pull requests to merge completed features.
 - Keeping the main branch organized.
+- Tracking changes throughout development.
 
 ## Project Management
 
@@ -180,18 +219,19 @@ Confluence was used to document sprint reviews, retrospectives, development deci
 AI tools, including ChatGPT, were used throughout development to assist with:
 
 - Planning application features and project architecture.
-- Developing and improving React components.
+- Developing and improving React frontend components.
 - Developing Express API routes and SQLite database functionality.
 - Troubleshooting Docker configuration and deployment issues.
 - Creating and improving automated tests.
-- Configuring GitHub Actions workflows.
-- Improving technical documentation.
+- Working through GitHub Actions and deployment configuration.
+- Improving technical documentation and README instructions.
 
-AI-generated suggestions and code were reviewed, tested, and adjusted during development.
+AI-generated suggestions and code were reviewed, tested, and adjusted during development to ensure they worked with the project.
 
 ## Future Improvements
 
 Potential future improvements include:
+
 - Additional fishing statistics.
 - More detailed weather information.
 - Improved bait and lure recommendations.
